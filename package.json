@@ -2,17 +2,26 @@
   "name": "node-timer-registry",
   "version": "0.1.0",
   "description": "Diagnostics helper that wraps global timers to track leaks and capture creation stacks.",
+  "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "require": "./index.js",
-      "import": "./index.js",
-      "types": "./index.d.ts"
+      "import": "./index.js"
     }
   },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p test/types/tsconfig.json",
+    "package-test": "npm test && npm run typecheck && publint --strict && attw --pack --profile node16 --format table --no-emoji --no-color"
   },
   "keywords": [
     "timers",
@@ -25,10 +34,19 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/n-car/node-timer-registry.git"
+    "url": "git+https://github.com/n-car/node-timer-registry.git"
   },
   "bugs": {
     "url": "https://github.com/n-car/node-timer-registry/issues"
   },
-  "homepage": "https://github.com/n-car/node-timer-registry#readme"
+  "homepage": "https://github.com/n-car/node-timer-registry#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@types/node": "^18.19.130",
+    "publint": "^0.3.22",
+    "typescript": "~6.0.3"
+  }
 }

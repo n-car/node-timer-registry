@@ -169,4 +169,13 @@ class TimerRegistry {
     }
 }
 
-module.exports = new TimerRegistry();
+const timerRegistry = new TimerRegistry();
+
+module.exports = timerRegistry;
+
+// Make the singleton methods available as real CommonJS named exports so
+// `import { enable } from "node-timer-registry"` works in Node.js ESM too.
+module.exports.enable = timerRegistry.enable.bind(timerRegistry);
+module.exports.disable = timerRegistry.disable.bind(timerRegistry);
+module.exports.snapshot = timerRegistry.snapshot.bind(timerRegistry);
+module.exports.clearAll = timerRegistry.clearAll.bind(timerRegistry);
